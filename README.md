@@ -1,10 +1,14 @@
+<p align="center">
+  <a href="https://gabrielaraujo-eng.github.io/tijolo/">
+    <img src="./assets/tijolo-cena.png" alt="Banner do TIJOLO: uma sala vista por um tijolo imóvel" width="100%" />
+  </a>
+</p>
+
 # TIJOLO
 
 <p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/tijolo/">▶ Jogar TIJOLO</a></strong></p>
 
 > Uma experiência contemplativa sobre existir como um tijolo imóvel enquanto a casa segue sua rotina.
-
-[![Cena do jogo TIJOLO](assets/tijolo-cena.png)](https://gabrielaraujo-eng.github.io/tijolo/)
 
 ![Top Language](https://img.shields.io/github/languages/top/gabrielaraujo-eng/tijolo)
 ![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/tijolo)
