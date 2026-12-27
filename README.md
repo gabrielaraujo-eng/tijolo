@@ -1,62 +1,53 @@
 # TIJOLO
 
-> Um pequeno estudo sobre ficar: uma sala comum, um tijolo imóvel e o tempo passando.
+<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/tijolo/">▶ Jogar TIJOLO</a></strong></p>
 
-![Linguagem principal](https://img.shields.io/github/languages/top/gabrielaraujo-eng/tijolo) ![Linguagens](https://img.shields.io/github/languages/count/gabrielaraujo-eng/tijolo) ![Tamanho do código](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/tijolo) ![Publicação no GitHub Pages](https://github.com/gabrielaraujo-eng/tijolo/actions/workflows/pages.yml/badge.svg)
+> Uma experiência contemplativa sobre existir como um tijolo imóvel enquanto a casa segue sua rotina.
 
-**[▶ Abrir TIJOLO no GitHub Pages](https://gabrielaraujo-eng.github.io/tijolo/)** — disponível depois de ativar o Pages nas configurações do repositório.
+[![Cena do jogo TIJOLO](assets/tijolo-cena.png)](https://gabrielaraujo-eng.github.io/tijolo/)
+
+![Top Language](https://img.shields.io/github/languages/top/gabrielaraujo-eng/tijolo)
+![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/tijolo)
+![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/tijolo)
+![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/tijolo)
+
+**[▶ Jogar agora](https://gabrielaraujo-eng.github.io/tijolo/)** · **[Ver o código no GitHub](https://github.com/gabrielaraujo-eng/tijolo)**
 
 ## Sobre o jogo
 
-Você é um tijolo no canto de uma sala. Não pode andar, tocar nos objetos nem mudar o que acontece. Pode apenas olhar ao redor enquanto a luz muda e a casa segue sua rotina.
+Você é um tijolo em uma sala. Não pode andar, tocar nos objetos ou mudar o que acontece. Pode apenas olhar ao redor enquanto a luz muda e a casa segue sua rotina.
 
 Não há objetivos, missões, pontuação ou progressão. A imobilidade faz parte da experiência.
 
-![Cena real da sala desenhada pelo jogo](assets/tijolo-cena.png)
+## O que o jogo oferece
 
-## O que acontece
-
-- A luz e a vista pela janela mudam com a passagem do tempo.
-- A sala contém janela, sofá, televisão, mesa, porta, tapete, planta e decoração.
-- Acontecimentos passivos aparecem espaçados: a televisão pisca, a cortina se move, uma sombra passa, um gato cruza a sala ou começa a chover.
-- Sons ambientes e sinais sonoros são gerados pelo navegador depois que você inicia a experiência.
-- O menu de pausa interrompe os eventos e suspende o áudio.
-- O registro local mostra tempo observado, eventos, ajustes da câmera, sessões e as movimentações do tijolo — que permanecem em zero.
+- Sala desenhada em Canvas 2D, com janela, sofá, televisão, mesa, porta, tapete e decoração.
+- Iluminação e vista externa que mudam com a passagem do tempo.
+- Acontecimentos passivos e espaçados: televisão, cortina, sombra, gato e chuva.
+- Controles de observação para mouse, teclado e toque, sem movimentação do tijolo.
+- Menu de pausa, configurações de câmera e áudio, opção de tela cheia e qualidade visual.
+- Registro de tempo observado, eventos, ajustes de câmera e sessões. Movimentações do tijolo ficam sempre em zero.
+- Sons sintetizados pelo navegador após a primeira interação.
 
 ## Controles
 
-**Computador**
-
-- Mova o mouse para olhar ao redor.
-- Use as setas ou `W`, `A`, `S`, `D` para ajustar a direção do olhar.
-- Pressione `Esc` para pausar ou continuar.
-
-**Celular e tablet**
-
-- Arraste o dedo sobre a cena para olhar ao redor.
-- A posição do tijolo não muda; não há controles de movimento.
-
-## Configurações e dados locais
-
-As configurações incluem sensibilidade, volumes separados para ambiente, eventos e interface, qualidade visual, inversão do eixo vertical e tela cheia. As preferências e as estatísticas ficam no `localStorage` deste navegador. O jogo não usa servidor, conta, API ou banco de dados.
+| Ação | Computador | Celular e tablet |
+| --- | --- | --- |
+| Olhar ao redor | Mover o mouse; usar setas ou `W`, `A`, `S`, `D` | Arrastar o dedo sobre a cena |
+| Pausar ou continuar | `Esc` | Botão de pausa na tela |
 
 ## Tecnologias
 
-- HTML5 e CSS3.
-- JavaScript puro com módulos ES6.
-- Canvas 2D para desenhar a sala.
-- Web Audio API para áudio procedural.
-- `localStorage` para preferências e estatísticas locais.
-
-O projeto não usa frameworks, bibliotecas externas, etapa de build ou dependências de instalação.
+HTML5, CSS3 e JavaScript puro com módulos ES6. A sala é desenhada com Canvas 2D; o áudio usa Web Audio API. Não há frameworks ou bibliotecas externas.
 
 ## Estrutura
 
 ```text
 .
-├── .github/workflows/pages.yml
-├── assets/tijolo-cena.png
-├── css/style.css
+├── assets/
+│   └── tijolo-cena.png
+├── css/
+│   └── style.css
 ├── js/
 │   ├── audio.js
 │   ├── camera.js
@@ -65,25 +56,13 @@ O projeto não usa frameworks, bibliotecas externas, etapa de build ou dependên
 │   ├── main.js
 │   ├── settings.js
 │   └── statistics.js
-├── index.html
-├── robots.txt
-└── sitemap.xml
+└── index.html
 ```
 
-## Executar localmente
+## Salvamento e privacidade
 
-Sirva a pasta com qualquer servidor estático. Por exemplo, com Python:
-
-```bash
-python3 -m http.server 8000
-```
-
-Abra `http://localhost:8000` no navegador. Não é necessário instalar pacotes para jogar.
-
-## GitHub Pages
-
-O workflow de publicação já está em `.github/workflows/pages.yml`. Para habilitar o site, abra **Settings → Pages** no repositório e escolha **GitHub Actions** em **Build and deployment**. Depois da ativação, cada envio para `main` pode publicar a versão atual.
+As preferências e estatísticas ficam no `localStorage` deste navegador e dispositivo. O jogo não exige conta, backend ou envio de dados para um servidor.
 
 ## Créditos
 
-Projeto experimental de navegador, feito para existir sem pedir nada ao jogador.
+Conceito e criação: **Gabriel Lúcio de Araújo** — [github.com/gabrielaraujo-eng](https://github.com/gabrielaraujo-eng).
