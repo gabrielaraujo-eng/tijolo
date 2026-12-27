@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171513">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="TIJOLO — uma sala, um tijolo imóvel e todo o tempo do mundo para observar.">
+  <meta property="og:title" content="TIJOLO">
+  <meta property="og:description" content="Uma sala, um tijolo imóvel e todo o tempo do mundo para observar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gabrielaraujo-eng.github.io/tijolo/">
+  <meta property="og:image" content="https://gabrielaraujo-eng.github.io/tijolo/assets/tijolo-cena.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>TIJOLO</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main id="app" aria-label="TIJOLO — experiência de observação">
+    <canvas id="room" aria-label="Uma sala tranquila vista pelos olhos de um tijolo imóvel"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scene-caption" id="sceneCaption" aria-live="polite"></div>
+
+    <section class="screen menu-screen" id="menuScreen" aria-labelledby="title">
+      <div class="menu-copy">
+        <div class="eyebrow"><span class="status-dot"></span> uma experiência de permanência</div>
+        <h1 id="title">TIJOLO</h1>
+        <p class="intro">Você é um tijolo. Está na sala.<br>O resto pode acontecer.</p>
+        <nav class="menu-actions" aria-label="Menu principal">
+          <button class="button button-primary" id="startButton"><span>Iniciar</span><span aria-hidden="true">↗</span></button>
+          <button class="button button-quiet" data-screen="settings">Configurações</button>
+          <button class="button button-quiet" data-screen="about">Sobre</button>
+        </nav>
+        <div class="menu-foot"><span>SEM PRESSA</span><span>•</span><span>SEM OBJETIVO</span><span>•</span><span>SEM MOVIMENTO</span></div>
+      </div>
+      <div class="menu-aside" aria-hidden="true"><span class="aside-line"></span><span>um pequeno estudo<br>sobre ficar</span></div>
+    </section>
+
+    <section class="screen panel-screen hidden" id="settingsScreen" aria-labelledby="settingsTitle" aria-hidden="true">
+      <div class="panel-card">
+        <div class="panel-heading"><div><div class="eyebrow">do seu jeito, sem sair do lugar</div><h2 id="settingsTitle">Configurações</h2></div><button class="icon-button" data-back aria-label="Voltar">×</button></div>
+        <div class="settings-list">
+          <label class="setting-row" for="sensitivity"><span><strong>Sensibilidade</strong><small>Quanto a câmera acompanha seu olhar</small></span><span class="range-wrap"><input id="sensitivity" type="range" min="0.35" max="1.8" step="0.05"><output id="sensitivityValue"></output></span></label>
+          <label class="setting-row" for="ambientVolume"><span><strong>Volume ambiente</strong><small>O som contínuo da sala</small></span><span class="range-wrap"><input id="ambientVolume" type="range" min="0" max="1" step="0.01"><output id="ambientVolumeValue"></output></span></label>
+          <label class="setting-row" for="eventVolume"><span><strong>Volume dos eventos</strong><small>Pequenos sons ocasionais</small></span><span class="range-wrap"><input id="eventVolume" type="range" min="0" max="1" step="0.01"><output id="eventVolumeValue"></output></span></label>
+          <label class="setting-row" for="interfaceVolume"><span><strong>Volume da interface</strong><small>Sons discretos dos controles</small></span><span class="range-wrap"><input id="interfaceVolume" type="range" min="0" max="1" step="0.01"><output id="interfaceVolumeValue"></output></span></label>
+          <label class="setting-row" for="quality"><span><strong>Qualidade visual</strong><small>Detalhe e suavidade da imagem</small></span><span class="select-wrap"><select id="quality"><option value="low">Leve</option><option value="standard">Padrão</option><option value="high">Detalhada</option></select></span></label>
+          <label class="setting-row" for="invertY"><span><strong>Inverter eixo vertical</strong><small>Inverte o movimento para cima e para baixo</small></span><input class="switch" id="invertY" type="checkbox"></label>
+          <label class="setting-row" for="fullscreen"><span><strong>Tela cheia</strong><small>O navegador pode pedir confirmação</small></span><button class="button button-small" id="fullscreen">Ativar</button></label>
+        </div>
+        <p class="panel-note">As preferências ficam apenas neste navegador.</p>
+      </div>
+    </section>
+
+    <section class="screen panel-screen hidden" id="aboutScreen" aria-labelledby="aboutTitle" aria-hidden="true">
+      <div class="panel-card about-card">
+        <div class="panel-heading"><div><div class="eyebrow">uma experiência pequena</div><h2 id="aboutTitle">Sobre</h2></div><button class="icon-button" data-back aria-label="Voltar">×</button></div>
+        <p class="about-text">TIJOLO é um lugar para olhar ao redor sem precisar chegar a lugar algum. Você não anda, não constrói, não vence. Só observa, enquanto a sala segue sendo sala.</p>
+        <p class="about-text muted">Mova o mouse para olhar. Na tela sensível ao toque, arraste. A posição do tijolo nunca muda.</p>
+        <div class="stats-grid" id="statsGrid" aria-live="polite"></div>
+        <p class="panel-note">Registro guardado localmente. As movimentações do tijolo permanecem em zero.</p>
+      </div>
+    </section>
+
+    <section class="screen pause-screen hidden" id="pauseScreen" aria-labelledby="pauseTitle" aria-hidden="true">
+      <div class="pause-card">
+        <div class="eyebrow"><span class="status-dot"></span> a sala continua aqui</div>
+        <h2 id="pauseTitle">Pausa</h2>
+        <p class="pause-sub">Você ainda está exatamente onde estava.</p>
+        <nav class="pause-actions" aria-label="Menu de pausa">
+          <button class="button button-primary" id="resumeButton">Continuar <span aria-hidden="true">↗</span></button>
+          <button class="button button-quiet" data-screen="settings">Configurações</button>
+          <button class="button button-quiet" id="restartButton">Reiniciar experiência</button>
+          <button class="button button-quiet" id="menuButton">Voltar ao menu</button>
+        </nav>
+        <div class="pause-record" id="pauseRecord"></div>
+      </div>
+    </section>
+
+    <div class="play-hud hidden" id="playHud" aria-hidden="true">
+      <div class="hud-brand">TIJOLO <span class="hud-separator">/</span> <span id="clockLabel">sala em silêncio</span></div>
+      <button class="hud-pause" id="hudPause" aria-label="Pausar experiência">ESC <span>pausar</span></button>
+      <div class="look-hint" id="lookHint">mova o mouse para observar <span>·</span> arraste no celular</div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
