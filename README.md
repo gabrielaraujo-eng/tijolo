@@ -15,7 +15,7 @@
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/tijolo)
 ![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/tijolo)
 
-**[▶ Jogar agora](https://gabrielaraujo-eng.github.io/tijolo/)** · **[Ver o código no GitHub](https://github.com/gabrielaraujo-eng/tijolo)**
+**[▶ Jogar agora](https://gabrielaraujo-eng.github.io/tijolo/)**
 
 ## Sobre o jogo
 
